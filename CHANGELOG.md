@@ -2,6 +2,66 @@
 
 The source and every test named here: [TEE-Decoder-PS3/player](https://github.com/TheErsysEnding/TEE-Decoder-PS3/tree/main/player).
 
+## V0.3 (26 December 2026)
+
+Everything since V0.0.2. V0.0.3 to V0.2 were test builds and never released; the source's own history
+([player/docs/HISTORY.md](https://github.com/TheErsysEnding/TEE-Decoder-PS3/blob/main/player/docs/HISTORY.md)) tells what came with which.
+
+**Video**
+
+- **4K at 60 pictures a second**, in H.264, HEVC and VP9. The decoders (TEE Decoder 1.8.1, TEE HEVC 0.8.0, TEE VP9 0.8.0) are about two to more than
+  four times as fast as in V0.0.2: every SPE takes any job and changes its own program for it in 0.03 to 0.13 ms, the programs are new or laid out
+  anew, and the pictures lie in memory so that the SPEs do not wait for one memory bank.
+- **15 finished 4K pictures wait in the RSX's own memory** and carry a film over its heaviest pictures.
+- **When time runs out**, the decoder leaves out the edge filter of single pictures, then makes pictures or a whole group of them in 1920 x 1080, which is all
+  the PS3 shows on a television. Hardly a film needs it.
+- **In step with the display**: films of exactly 60, 30 or 24 pictures a second no longer lose one every 17 seconds.
+- **Played in one go on the PS3**, to the end, without a lost picture or a gap in the sound: 2 hours 5 minutes of H.264 1080p60 (449,625 pictures), 45 minutes of
+  HEVC 4K60 with 10 bits at 58 Mbit/s (163,200) and 38 minutes of VP9 1440p60 (137,980). The free memory stayed the same from the first minute to the last.
+- **H.264** (new): Baseline, Main and High, CABAC and CAVLC, up to 512 slices a picture, up to 4K60, every width from 128 pixels, also standing on end.
+- **MPEG-4** (new): XviD and DivX 4 to 6 on a decoder of our own, up to 1080p60, with quarter pixels, global motion and interlaced pictures.
+- **HEVC with 10 bits** (Main 10, new), up to 4K60; **HDR10, HLG and Dolby Vision with an HDR10 picture** in right colours on an ordinary television.
+- **Quick jumps**: in 4K the picture is there after 0.13 to 0.25 seconds, before 0.45 to 1.6. The film goes on at the key frame nearest to the place.
+- **Films in their right shape**: non-square pixels, phone films that stand upright.
+- **A film whose picture cannot be decoded** plays its sound and says why the picture is missing.
+
+**Containers and sound**
+
+- **AVI, TS and M2TS** beside MP4 / MOV and MKV / WebM.
+- **AC-3 and E-AC-3** up to 5.1 (mixed to stereo) and **Apple Lossless** (ALAC, up to 192 kHz) on decoders of our own.
+- An **equalizer** (bass, middle, treble) for everything one hears, a **visualizer** in the music player, covers and the year of a song, the next song after 0.1 s.
+- **Audio CDs** are built in, but switched off until they have been tested with a disc in a real drive.
+
+**Subtitles**
+
+- SRT, ASS / SSA and WebVTT from MKV and MP4 or beside the film, also **Arabic and Hebrew from right to left** (issue #2).
+- The **picture subtitles of Blu-rays and DVDs** (PGS and VobSub) from MKV, MP4, TS and M2TS or beside the film; forced ones appear by themselves.
+- Some quite ordinary H.264 films ended after their first picture or lost their last ones: the program that wrote them left a few bytes behind every picture. They play now.
+
+**Gallery**
+
+- **Media servers in the home network (DLNA)**: videos, songs and pictures without copying them (issue #2).
+- **A search** over videos, music, pictures and YouTube while one types, with the letters of the language.
+- **USB sticks** with all their folders in the gallery; films play from the stick, Square copies into the gallery.
+- **YouTube downloads of TEE Vanced** and **the media of the PS3's own menu**.
+- **Thumbnails of the whole library by themselves**, in the background, kept for the next start; a frame of every video.
+- 6900 files are looked through in 6 seconds; up to 32768 files and eight folder levels; everything as one list if one likes.
+- **Photos** about four times as fast (an own JPEG decoder), with the date taken, the camera and the exposure.
+- **HEIC photos**, as iPhones take them, on the SPEs: 12 megapixels in about half a second, 48 in about a second and a half.
+
+**And**
+
+- **Eight languages**: Deutsch, English, Türkçe, Español, Italiano, Русский, Français, Português; a choice at the first start.
+- **A page of the formats** that play, up to which resolution and bit rate.
+- **The Blu-ray remote** does what is printed on its buttons; a USB keyboard types into the search (not tried with a real one yet).
+- The next video by itself, L1 / R1 previous / next video, L2 / R2 a minute back / on; the statistics are on R3 now.
+- **One package** for PS3HEN, CFW and DEX. The app stands under *TV/Video Services* now.
+
+**Tested** on TEE's console with CFW at the stock clock: 739 test points in 58 lists of films, music, pictures and random buttons, with the heaviest films, a
+copy of a UHD Blu-ray, two-hour films and files up to 60 GB, none failed. The decoders compared picture by picture with the reference: HEVC 99 streams with 4,040 pictures, VP9 4,472
+pictures, H.264 1,333, all equal; and on a Mac 1,160 films that came with macOS, iMovie and other programs. Not tested: a console with PS3HEN, a film of a real iPhone, subtitles of a
+real disc, a real USB keyboard.
+
 ## V0.0.2 (3 December 2026)
 
 TEE's wishes for the next update (3 Dec, 00:05): keep improving, a smaller statistics panel, and a library watched
